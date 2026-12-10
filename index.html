@@ -129,23 +129,28 @@ section{position:relative}
 .cal-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s4) var(--s7) var(--s4);border-bottom:1px solid rgba(42,24,16,.13)}
 .cal-day{font-family:Fraunces,serif;font-weight:600;font-size:clamp(27px,2.7vw,38px);line-height:1;letter-spacing:-.025em;color:var(--choc)}
 .cal-tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--choc-2);opacity:.72;white-space:nowrap}
-.cal-prev{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 2px 4px 0;background:rgba(251,243,227,.92);border:1px solid rgba(42,24,16,.2);color:var(--choc);font-family:Fraunces,serif;font-size:22px;line-height:1;box-shadow:0 6px 16px rgba(42,24,16,.14);z-index:6;cursor:pointer;transition:transform var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
-.cal-prev:hover{background:#FBF3E3;transform:translateY(-50%) scale(1.06)}
-.cal-prev:active{transform:translateY(-50%) scale(.95)}
-.day .wrap{position:relative;perspective:1500px;perspective-origin:50% 0}
-.turnwrap{position:absolute;left:0;right:0;perspective:1400px;-webkit-perspective:1400px;perspective-origin:50% 0;-webkit-perspective-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;z-index:5;pointer-events:none}
-.turnwrap .day-card{position:absolute;left:0;top:0;margin:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;backface-visibility:visible;-webkit-backface-visibility:visible;will-change:transform,opacity;animation:cardTurn .62s cubic-bezier(.55,.06,.68,.19) forwards}
-.turnwrap .day-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(42,24,16,.02),rgba(42,24,16,.34));animation:cardVeil .62s cubic-bezier(.55,.06,.68,.19) forwards}
-@keyframes cardTurn{0%{transform:rotateX(0deg)}35%{transform:rotateX(-32deg)}100%{transform:rotateX(-94deg);box-shadow:0 30px 44px -22px rgba(42,24,16,.5)}}
-@keyframes cardVeil{0%{opacity:0}45%{opacity:.5}100%{opacity:.85}}
+.day .wrap{position:relative}
+.turnwrap{position:absolute;left:0;right:0;z-index:5;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.sheet{position:absolute;inset:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform,opacity;animation:sheetTurn .75s cubic-bezier(.5,.04,.3,1) forwards}
+.sheet .front{position:absolute;left:0;top:0;margin:0;transform-origin:50% 100%;-webkit-transform-origin:50% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:sheetCurl .75s cubic-bezier(.5,.04,.3,1) forwards}
+.sheet .front::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(42,24,16,.10),rgba(42,24,16,.42));animation:sheetShade .75s cubic-bezier(.5,.04,.3,1) forwards}
+.sheet-back{position:absolute;inset:0;border-radius:var(--r-xl);background:linear-gradient(180deg,#F8F0E1,#EDDFC9 70%,#E4D3B8);box-shadow:inset 0 0 0 1px rgba(42,24,16,.10),inset 0 1px 0 rgba(255,255,255,.7);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(180deg);opacity:0;animation:sheetBack .75s cubic-bezier(.5,.04,.3,1) forwards}
+@keyframes sheetBack{0%{opacity:0}48%{opacity:0}53%{opacity:1}100%{opacity:1}}
+.sheet-back::after{content:"";position:absolute;inset:18px 22px auto;height:1px;background:rgba(42,24,16,.10)}
+.cast{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(42,24,16,.34),rgba(42,24,16,.10) 48%,rgba(42,24,16,0) 78%);opacity:0;animation:castSweep .75s cubic-bezier(.5,.04,.3,1) forwards}
+@keyframes sheetTurn{0%{transform:rotateX(0deg);opacity:1}12%{transform:rotateX(17deg)}46%{transform:rotateX(82deg)}58%{transform:rotateX(112deg);opacity:1}74%{transform:rotateX(146deg);opacity:.55}100%{transform:rotateX(176deg);opacity:0}}
+@keyframes sheetCurl{0%{transform:rotateX(0deg);opacity:1}14%{transform:rotateX(-9deg);opacity:1}45%{transform:rotateX(-15deg);opacity:1}50%{transform:rotateX(-14deg);opacity:0}100%{transform:rotateX(-10deg);opacity:0}}
+@keyframes sheetShade{0%{opacity:0}45%{opacity:.55}80%{opacity:.7}100%{opacity:.75}}
+@keyframes castSweep{0%{opacity:0}35%{opacity:.45}62%{opacity:.8}100%{opacity:0}}
 @keyframes cardSettle{0%{transform:rotateX(2.4deg)}70%{transform:rotateX(-.7deg)}100%{transform:rotateX(0deg)}}
-.day-card.settle{animation:cardSettle .46s cubic-bezier(.34,1.3,.64,1) .22s both}
-@keyframes cardTurnSoft{0%{opacity:1;transform:translateY(0) rotateX(0deg)}100%{opacity:.3;transform:translateY(-16px) rotateX(-15deg)}}
-@keyframes cardVeilSoft{0%{opacity:0}100%{opacity:.6}}
+.day-card.settle{animation:cardSettle .46s cubic-bezier(.34,1.3,.64,1) .3s both}
+@keyframes sheetTurnSoft{0%{opacity:1;transform:translateY(0) rotateX(0deg)}100%{opacity:.3;transform:translateY(-16px) rotateX(-15deg)}}
+@keyframes sheetCurlSoft{0%{opacity:0}100%{opacity:.6}}
 @keyframes cardSettleSoft{0%{opacity:.55;transform:translateY(8px) scale(.994)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){
-.turnwrap .day-card{animation-name:cardTurnSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important;animation-delay:0s!important}
-.turnwrap .day-card::after{animation-name:cardVeilSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important;animation-delay:0s!important}
+.sheet{animation-name:sheetTurnSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important}
+.sheet .front::after{animation-name:sheetCurlSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important}
+.cast{display:none}
 .day-card.settle{animation-name:cardSettleSoft;animation-duration:.26s!important;animation-timing-function:ease-out!important;animation-delay:.04s!important}
 }
 .day-media{background:var(--cool-soft);display:flex;align-items:center;justify-content:center;padding:var(--s7)}
@@ -232,7 +237,6 @@ section{position:relative}
   .cal-head{padding:var(--s3) var(--s5) var(--s3)}
   .cal-day{font-size:29px}
   .cal-tag{font-size:9.5px;letter-spacing:.14em}
-  .cal-prev{width:34px;height:34px;left:9px;font-size:19px}
   .day-media{padding:var(--s5)}
   .day-media img{max-height:340px}
   .occ-grid{grid-template-columns:1fr}
@@ -371,7 +375,6 @@ section{position:relative}
         <p id="day-line">Pumpkin spice, cream cheese frosting.</p>
         <p class="demo-note">Demo preview — turning the page changes the treat shown, not today's availability.</p>
       </div>
-      <button class="cal-prev" id="day-prev" type="button" aria-label="Previous day"><span aria-hidden="true">&#8249;</span></button>
     </div>
   </div>
 </section>
@@ -439,7 +442,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=4"></script><script src="assets-2.js?v=4"></script><script src="assets-3.js?v=4"></script><script>
+<script src="assets-1.js?v=5"></script><script src="assets-2.js?v=5"></script><script src="assets-3.js?v=5"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
@@ -467,22 +470,23 @@ function flipTo(i){
   const tw=document.createElement('div'); tw.className='turnwrap';
   tw.style.left=(r.left-pr.left)+'px'; tw.style.top=(r.top-pr.top)+'px';
   tw.style.width=r.width+'px'; tw.style.height=r.height+'px';
-  const ghost=card.cloneNode(true);
-  ghost.removeAttribute('id');
-  ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-  ghost.style.width=r.width+'px'; ghost.style.height=r.height+'px';
-  tw.appendChild(ghost); wrap.appendChild(tw);
-  let gone=false; const dropTw=()=>{ if(gone)return; gone=true; if(tw.parentNode) tw.remove(); };
-  ghost.addEventListener('animationend',e=>{ if(e.animationName==='cardTurn'||e.animationName==='cardTurnSoft') dropTw(); });
-  ghost.addEventListener('animationcancel',dropTw);
-  setTimeout(dropTw,900);
+  const sheet=document.createElement('div'); sheet.className='sheet';
+  const front=card.cloneNode(true); front.removeAttribute('id'); front.classList.add('front');
+  front.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  front.style.width=r.width+'px'; front.style.height=r.height+'px';
+  const back=document.createElement('div'); back.className='sheet-back';
+  sheet.appendChild(front); sheet.appendChild(back);
+  tw.appendChild(sheet); wrap.appendChild(tw);
+  const cast=document.createElement('div'); cast.className='cast'; card.appendChild(cast);
+  let gone=false; const dropTw=()=>{ if(gone)return; gone=true; if(tw.parentNode) tw.remove(); if(cast.parentNode) cast.remove(); };
+  sheet.addEventListener('animationend',e=>{ if(e.animationName==='sheetTurn'||e.animationName==='sheetTurnSoft') dropTw(); });
+  setTimeout(dropTw,1250);
   active=i; renderDay();
   card.classList.remove('settle'); void card.offsetWidth; card.classList.add('settle');
 }
 const nextDay=()=>flipTo((active+1)%DAYS.length);
 card.addEventListener('click',nextDay);
 card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); nextDay(); } });
-document.getElementById('day-prev').addEventListener('click',e=>{ e.stopPropagation(); flipTo((active+DAYS.length-1)%DAYS.length); });
 renderDay();
 </script>
 <script>
