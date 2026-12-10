@@ -130,6 +130,15 @@ section{position:relative}
 .chip[aria-pressed="true"]{background:var(--choc);color:#FBF3E3;border-color:var(--choc)}
 .chip[aria-pressed="true"] .today{color:var(--cool-soft)}
 .day-card{display:grid;grid-template-columns:1.08fr .92fr;background:var(--card);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-3)}
+.day .wrap{position:relative;perspective:1500px;perspective-origin:50% 0}
+.turnwrap{position:absolute;left:0;right:0;perspective:1400px;perspective-origin:50% 0;z-index:5;pointer-events:none}
+.turnwrap .day-card{position:absolute;left:0;top:0;margin:0;transform-origin:50% 0;animation:cardTurn .62s cubic-bezier(.55,.06,.68,.19) forwards}
+.turnwrap .day-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(42,24,16,.02),rgba(42,24,16,.34));animation:cardVeil .62s cubic-bezier(.55,.06,.68,.19) forwards}
+@keyframes cardTurn{0%{transform:rotateX(0deg)}35%{transform:rotateX(-32deg)}100%{transform:rotateX(-94deg);box-shadow:0 30px 44px -22px rgba(42,24,16,.5)}}
+@keyframes cardVeil{0%{opacity:0}45%{opacity:.5}100%{opacity:.85}}
+@keyframes cardSettle{0%{transform:rotateX(2.4deg)}70%{transform:rotateX(-.7deg)}100%{transform:rotateX(0deg)}}
+.day-card.settle{animation:cardSettle .46s cubic-bezier(.34,1.3,.64,1) .22s both}
+@media (prefers-reduced-motion:reduce){.turnwrap .day-card,.turnwrap .day-card::after,.day-card.settle{animation-duration:.01s!important;animation-delay:0s!important}}
 .day-media{background:var(--cool-soft);display:flex;align-items:center;justify-content:center;padding:var(--s7)}
 .day-media img{width:100%;aspect-ratio:4/5;object-fit:contain;max-height:520px;border-radius:var(--r-md);box-shadow:0 18px 32px rgba(42,24,16,.16)}
 .day-media img.cut{border-radius:0;box-shadow:none;max-width:420px;filter:drop-shadow(0 20px 26px rgba(42,24,16,.2))}
@@ -343,7 +352,7 @@ section{position:relative}
       <p>The name is the idea. Pick a day and the case shows what it holds.</p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Pick a day"></div>
-    <div class="day-card">
+    <div class="day-card" id="day-card">
       <div class="day-media"><img id="day-img" data-asset="p-bar.jpg" alt=""></div>
       <div class="day-body" aria-live="polite">
         <span class="eyebrow" id="day-name">Thursday</span>
@@ -436,16 +445,33 @@ const chips=document.getElementById('chips'),img=document.getElementById('day-im
       lineEl=document.getElementById('day-line');
 function renderChips(){
   chips.innerHTML=DAYS.map((d,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===active}"${i===TODAY?' aria-label="'+d.full+', today"':''}>${d.d}${i===TODAY?'<span class="today">Today</span>':''}</button>`).join('');
-  chips.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{active=+b.dataset.i;renderChips();renderDay();}));
+  chips.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>flipTo(+b.dataset.i)));
 }
 function renderDay(){
   const d=DAYS[active];
   img.src=window.ASSETS[d.img]; img.alt=d.treat; img.className=d.cut?'cut':'';
   nameEl.textContent=d.full; treatEl.textContent=d.treat; lineEl.textContent=d.line;
 }
+const card=document.getElementById('day-card');
+function flipTo(i){
+  if(i===active) return;
+  const wrap=card.parentNode;
+  const r=card.getBoundingClientRect(), pr=wrap.getBoundingClientRect();
+  const tw=document.createElement('div'); tw.className='turnwrap';
+  tw.style.left=(r.left-pr.left)+'px'; tw.style.top=(r.top-pr.top)+'px';
+  tw.style.width=r.width+'px'; tw.style.height=r.height+'px';
+  const ghost=card.cloneNode(true);
+  ghost.removeAttribute('id');
+  ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  ghost.style.width=r.width+'px'; ghost.style.height=r.height+'px';
+  tw.appendChild(ghost); wrap.appendChild(tw);
+  ghost.addEventListener('animationend',e=>{ if(e.animationName==='cardTurn') tw.remove(); });
+  active=i; renderChips(); renderDay();
+  card.classList.remove('settle'); void card.offsetWidth; card.classList.add('settle');
+}
 document.getElementById('surprise').addEventListener('click',()=>{
   let n; do{n=Math.floor(Math.random()*DAYS.length);}while(n===active);
-  active=n; renderChips(); renderDay();
+  flipTo(n);
 });
 renderChips(); renderDay();
 </script>
