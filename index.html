@@ -131,12 +131,12 @@ section{position:relative}
 .cal-day{font-family:Fraunces,serif;font-weight:600;font-size:clamp(27px,3vw,44px);line-height:1;letter-spacing:-.025em;color:var(--choc)}
 .cal-tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--choc-2);opacity:.72;white-space:nowrap}
 .day .wrap{position:relative;overflow-x:clip;overflow-y:visible}
-.cal-shell{position:relative;z-index:1;margin-top:208px}
+.cal-shell{position:relative;z-index:1;margin-top:14px}
 .cal-body{position:absolute;left:3px;right:3px;top:9px;bottom:-13px;border-radius:var(--r-xl);background:linear-gradient(180deg,#D9C5A6,#C6AB87 58%,#B2966F);box-shadow:0 18px 28px -14px rgba(42,24,16,.5);z-index:0}
 .cal-body::before{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;border-radius:0 0 var(--r-xl) var(--r-xl);background:repeating-linear-gradient(180deg,rgba(42,24,16,.22) 0 1px,rgba(255,255,255,.10) 1px 2px,rgba(42,24,16,.10) 2px 3px,transparent 3px 6px)}
 .cal-body::after{content:"";position:absolute;left:0;top:12px;bottom:13px;width:3px;background:linear-gradient(90deg,rgba(42,24,16,.20),rgba(42,24,16,0))}
 .cal-shell::before{content:"";position:absolute;left:0;right:0;top:-12px;height:19px;z-index:6;pointer-events:none;background:radial-gradient(circle 7px at calc(50% - 18px) 55%,#F2EDE2 0 2.5px,#B6AD9C 2.5px 4.5px,#7C7365 4.5px 6.5px,transparent 6.5px),radial-gradient(circle 7px at calc(50% + 18px) 55%,#F2EDE2 0 2.5px,#B6AD9C 2.5px 4.5px,#7C7365 4.5px 6.5px,transparent 6.5px);filter:drop-shadow(0 3px 3px rgba(42,24,16,.28))}
-@media(min-width:600px){.cal-shell{margin-top:286px}}
+@media(min-width:600px){.cal-shell{margin-top:16px}}
 .turnwrap{position:absolute;left:0;right:0;z-index:5;pointer-events:none;animation:twDepth .62s cubic-bezier(.5,.04,.3,1) forwards;perspective:1400px;-webkit-perspective:1400px;perspective-origin:50% 0;-webkit-perspective-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .sheet{position:absolute;inset:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;animation:sheetTurn .62s cubic-bezier(.5,.04,.3,1) forwards}
 .sheet .front{position:absolute;left:0;top:0;margin:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:sheetCurl .62s cubic-bezier(.5,.04,.3,1) forwards}
@@ -460,7 +460,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=13"></script><script src="assets-2.js?v=13"></script><script src="assets-3.js?v=13"></script><script>
+<script src="assets-1.js?v=14"></script><script src="assets-2.js?v=14"></script><script src="assets-3.js?v=14"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
