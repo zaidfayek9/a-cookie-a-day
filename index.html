@@ -38,7 +38,6 @@ h1,h2,h3{text-wrap:balance}
 .skip:focus{left:0}
 :where(a,button):focus-visible{outline:2px solid var(--choc);outline-offset:3px;border-radius:999px}
 .occ :focus-visible,.demo-bar :focus-visible,.ny-media :focus-visible{outline-color:#F8EEDD}
-.occ.ny :focus-visible{outline-color:var(--choc)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
@@ -60,7 +59,7 @@ h3{font-family:Fraunces,serif;font-weight:600}
 .demo-bar{background:var(--choc);color:#F3E7D4;font-size:var(--fs-12);letter-spacing:.04em;line-height:1.5;text-align:center;padding:var(--s2) var(--s5)}
 .demo-bar b{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:var(--fs-12);color:var(--mustard)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);max-width:1240px;margin:0 auto;padding:var(--s5) 40px var(--s2)}
-.brand{font-family:Yellowtail,cursive;font-size:32px;line-height:1;padding:6px 0;display:inline-block}
+.brand{font-family:Yellowtail,cursive;font-size:32px;line-height:1;padding:6px 0;display:inline-flex;align-items:center;min-height:44px}
 .nav-links{display:flex;gap:var(--s2);font-size:var(--fs-14);color:var(--choc-2)}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:8px;transition:color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
 .nav-links a:hover{color:var(--choc);background:rgba(42,24,16,.05)}
@@ -73,9 +72,9 @@ h3{font-family:Fraunces,serif;font-weight:600}
 .stage{position:relative;margin-top:var(--s5)}
 .cookies{position:relative;z-index:1;width:clamp(300px,52vw,420px);aspect-ratio:707/572;margin:clamp(-72px,-4.5vw,-40px) auto 0;pointer-events:none}
 .cookies{--fly:clamp(220px,44vh,340px)}
-.pc{position:absolute;left:var(--l);top:var(--t);width:var(--w);animation:floaty 6s ease-in-out infinite alternate;animation-delay:calc(var(--d) + var(--dur) - 3s)}
+.pc{position:absolute;left:var(--l);top:var(--t);width:var(--w);animation:floaty 6s ease-in-out 3;animation-delay:calc(var(--d) + var(--dur) - 6s)}
 .toss{position:relative;display:block;width:100%;transform-origin:50% 50%;will-change:transform,opacity;animation:toss var(--dur,.98s) both;animation-delay:var(--d)}
-.toss img{display:block;width:100%;height:auto;transform:rotate(var(--r));filter:drop-shadow(0 14px 18px rgba(92,54,26,.16)) drop-shadow(0 3px 5px rgba(92,54,26,.12));animation:shadpulse 6s ease-in-out infinite alternate;animation-delay:calc(var(--d) + var(--dur) - 3s)}
+.toss img{display:block;width:100%;height:auto;transform:rotate(var(--r));filter:drop-shadow(0 14px 18px rgba(92,54,26,.16)) drop-shadow(0 3px 5px rgba(92,54,26,.12))}
 .sh{position:absolute;left:50%;bottom:-7%;width:64%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,24,16,.55),rgba(42,24,16,.2) 62%,rgba(42,24,16,0));opacity:.22;filter:blur(6px);transform:translateX(-50%) scaleX(1);animation:shad var(--dur,.98s) both;animation-delay:var(--d)}
 @keyframes toss{
   0%{opacity:0;transform:translate(calc(var(--sx) * var(--fly)),calc(-1 * var(--fly))) rotate(-200deg) scale(.92);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
@@ -90,9 +89,8 @@ h3{font-family:Fraunces,serif;font-weight:600}
   85%{opacity:.2;filter:blur(8px);transform:translateX(-50%) scaleX(1.02);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
   100%{opacity:.22;filter:blur(6px);transform:translateX(-50%) scaleX(1)}
 }
-@keyframes floaty{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
-@keyframes shadpulse{from{filter:drop-shadow(0 10px 14px rgba(92,54,26,.10)) drop-shadow(0 2px 4px rgba(92,54,26,.07))}to{filter:drop-shadow(0 18px 24px rgba(92,54,26,.20)) drop-shadow(0 4px 6px rgba(92,54,26,.14))}}
-.w{display:inline-block;opacity:0;animation:rise .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--wd,1.6s)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.w{display:inline-block;opacity:0;animation:rise .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--wd,.3s)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .hero-sub{max-width:600px;margin:clamp(24px,3vw,44px) auto 0;padding:0 var(--s5)}
 .hero-sub p{font-size:var(--fs-20);line-height:1.55;color:var(--choc-2)}
@@ -101,12 +99,13 @@ h3{font-family:Fraunces,serif;font-weight:600}
 .strip-inner{max-width:1240px;margin:0 auto;padding:var(--s4) 40px;display:flex;justify-content:center;flex-wrap:wrap;column-gap:var(--s5);row-gap:var(--s2)}
 .strip span{font-size:var(--fs-12);letter-spacing:.14em;text-transform:uppercase;color:var(--choc-2)}
 .strip span+span::before{content:none}
-@media (min-width:601px){.strip-inner{column-gap:0}.strip span+span::before{content:"·";margin:0 16px;opacity:.45}}
+@media (min-width:601px){.strip-inner{column-gap:var(--s4)}}
+@media (min-width:901px){.strip-inner{column-gap:0}.strip span+span::before{content:"·";margin:0 16px;opacity:.45}}
 section{position:relative}
 .menu{padding:var(--s9) 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s7);margin-bottom:var(--s7)}
 .sec-head p{max-width:360px;font-size:var(--fs-16);line-height:1.6;color:var(--choc-2);opacity:.85}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
 .card{background:var(--card);border:1px solid rgba(42,24,16,.08);border-radius:var(--r-lg);padding:var(--s3) var(--s3) var(--s5);box-shadow:var(--sh-2);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 .card:hover{transform:translateY(-2px);box-shadow:var(--sh-3)}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-sm)}
@@ -140,7 +139,8 @@ section{position:relative}
 .day-actions{margin-top:var(--s6);display:flex}
 .demo-note{font-size:var(--fs-12);line-height:1.55;color:var(--choc-2);opacity:.82;margin-top:var(--s5);max-width:320px}
 .occ{background:var(--choc);color:#F8EEDD;padding:var(--s9) 0}
-.occ-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s8);align-items:center}
+.occ-grid{display:grid;grid-template-columns:1fr;gap:var(--s7);align-items:center}
+.occ-grid>div:first-child{max-width:760px}
 .occ h2{color:#FBF3E3}
 .occ .eyebrow{color:#F0D7AE;opacity:.8}
 .occ p{color:#E3D2BC;font-size:var(--fs-16);line-height:1.6}
@@ -274,7 +274,7 @@ section{position:relative}
 </head>
 <body>
 <a class="skip" href="#case">Skip to the case</a>
-<div class="demo-bar"><b>Demo</b> &nbsp;Concept page, not the official site.</div>
+<div class="demo-bar"><b>Demo</b> Concept page, not the official site.</div>
 
 <header class="nav">
   <a class="brand" href="#top">A Cookie a Day</a>
@@ -289,7 +289,7 @@ section{position:relative}
     <span class="eyebrow"><span class="eb-a">Scottsdale, Arizona</span><span class="eb-sep"> · </span><span class="eb-b">Family-owned dessert cafe</span></span>
   </div>
   <div class="stage">
-    <h1 class="word"><span class="sr-only">A Cookie a Day, Scottsdale: </span><span class="w" style="--wd:1.6s">COOKIE</span></h1>
+    <h1 class="word"><span class="sr-only">A Cookie a Day, Scottsdale: </span><span class="w" style="--wd:.3s">COOKIE</span></h1>
     <div class="cookies" aria-hidden="true">
       <span class="pc" style="--l:0.57%;--t:11.45%;--w:56.58%;--sx:-1;--dur:1.05s;--d:.00s"><i class="toss"><i class="sh"></i><img data-asset="cookie-a.png" alt="" style="--r:-11deg"></i></span>
       <span class="pc" style="--l:57.50%;--t:4.55%;--w:44.55%;--sx:1;--dur:1.00s;--d:.14s"><i class="toss"><i class="sh"></i><img data-asset="cookie-b.png" alt="" style="--r:10deg"></i></span>
@@ -313,15 +313,13 @@ section{position:relative}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">The case</span><h2 style="margin-top:14px">What we bake.</h2></div>
-      <p>Six things on the counter, from decorated cookies to cream cheese bars. Every photo here is from the shop.</p>
+      <p>Four of the things on the counter, from decorated cookies to brownies. Every photo here is from the shop.</p>
     </div>
     <div class="grid">
       <article class="card"><div class="tile"><img data-asset="occ-cookies.png" alt="Decorated sugar cookies"></div><h3>Decorated cookies</h3><p>Hand-decorated for holidays and occasions.</p></article>
       <article class="card"><img data-asset="p-macaron.jpg" alt="Macarons"><h3>Macarons</h3><p>Crisp shells, soft middle.</p></article>
       <article class="card"><img data-asset="p-scones.jpg" alt="Cranberry white chocolate scones"><h3>Scones</h3><p>Cranberry and white chocolate.</p></article>
-      <article class="card"><img data-asset="p-bar.jpg" alt="Pumpkin spice cream cheese bar"><h3>Cream cheese bars</h3><p>Pumpkin spice, cream cheese frosting.</p></article>
       <article class="card"><img data-asset="p-brownies.jpg" alt="Pecan brownies"><h3>Brownies</h3><p>Pecan on top, fudgy in the middle.</p></article>
-      <article class="card"><img data-asset="p-macaroons.jpg" alt="Coconut macaroons with dark chocolate"><h3>Coconut macaroons</h3><p>Golden, with dark chocolate drizzle.</p></article>
     </div>
   </div>
 </section>
@@ -371,7 +369,6 @@ section{position:relative}
       </ol>
       <a class="btn primary" href="tel:+14806284641">Start an order</a>
     </div>
-    <div class="occ-media"><img data-asset="occ-cookies.png" alt="Decorated cookies"></div>
   </div>
 </section>
 
@@ -409,10 +406,6 @@ section{position:relative}
       <div class="find-row"><dt>Directions</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=A%20Cookie%20a%20Day%20Dessert%20Cafe%203388%20N%20Beeline%20Hwy%20Scottsdale%20AZ%2085256" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
       <div class="find-row"><dt>Good to know</dt><dd><div class="gtk"><span>Takeaway</span><span>Catering</span><span>Cards accepted</span><span>Custom orders</span></div></dd></div>
     </div>
-      <div class="story-media">
-        <img data-asset="p-scones.jpg" alt="Cranberry white chocolate scones">
-        <span class="story-tag">In the case</span>
-      </div>
     </div>
   </div>
 </section>
