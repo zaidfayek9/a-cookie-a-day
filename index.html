@@ -231,14 +231,15 @@ section{position:relative}
   .hero-top{justify-content:flex-start}
   .word{font-size:20.6vw}
   .cookies{width:min(62vw,420px);margin-top:-2%}
-  .day-card{grid-template-columns:1fr;min-height:712px}
-  .cal-top{gap:30px;padding:12px 0 0}
-  .cal-top span{width:9px;height:9px}
-  .cal-head{padding:var(--s3) var(--s5) var(--s3)}
-  .cal-day{font-size:29px}
-  .cal-tag{font-size:9.5px;letter-spacing:.14em}
-  .day-media{padding:var(--s5)}
-  .day-media img{max-height:340px}
+  .day-card{grid-template-columns:1fr;min-height:520px}
+  .cal-top{gap:26px;padding:9px 0 0}
+  .cal-top span{width:8px;height:8px}
+  .cal-head{padding:10px var(--s4) 9px}
+  .cal-day{font-size:24px}
+  .cal-tag{font-size:9px;letter-spacing:.13em}
+  .day-media{padding:var(--s3) var(--s4)}
+  .day-media img{aspect-ratio:5/4;max-height:212px;object-fit:cover}
+  .day-media img.cut{aspect-ratio:5/4;max-height:212px;object-fit:contain}
   .occ-grid{grid-template-columns:1fr}
   .occ-media{order:-1;max-width:520px;margin:0 auto}
   .find-grid{grid-template-columns:1fr}
@@ -273,8 +274,10 @@ section{position:relative}
   .card p{grid-column:2;grid-row:2;margin:0 0 0 var(--s3);font-size:var(--fs-14);line-height:1.45}
   .also{padding:0 0 var(--s8)}
   .also-grid{grid-template-columns:repeat(2,1fr);gap:var(--s3)}
-  .day-body{padding:var(--s5)}
-  .day-body h3{font-size:28px}
+  .day-body{padding:var(--s4) var(--s4) var(--s5)}
+  .day-body h3{font-size:23px;margin:var(--s1) 0 var(--s1)}
+  .day-body p{font-size:var(--fs-14);line-height:1.5}
+  .demo-note{font-size:11px;line-height:1.45;margin-top:var(--s3);max-width:none}
   .find-card{padding:var(--s5)}
   .find-row{grid-template-columns:124px 1fr;gap:var(--s3);font-size:var(--fs-14)}
   .find-cta .btn{flex:1 1 100%;width:100%}
@@ -442,7 +445,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=6"></script><script src="assets-2.js?v=6"></script><script src="assets-3.js?v=6"></script><script>
+<script src="assets-1.js?v=7"></script><script src="assets-2.js?v=7"></script><script src="assets-3.js?v=7"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
