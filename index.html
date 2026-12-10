@@ -131,14 +131,21 @@ section{position:relative}
 .chip[aria-pressed="true"] .today{color:var(--cool-soft)}
 .day-card{display:grid;grid-template-columns:1.08fr .92fr;background:var(--card);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-3)}
 .day .wrap{position:relative;perspective:1500px;perspective-origin:50% 0}
-.turnwrap{position:absolute;left:0;right:0;perspective:1400px;perspective-origin:50% 0;z-index:5;pointer-events:none}
-.turnwrap .day-card{position:absolute;left:0;top:0;margin:0;transform-origin:50% 0;animation:cardTurn .62s cubic-bezier(.55,.06,.68,.19) forwards}
+.turnwrap{position:absolute;left:0;right:0;perspective:1400px;-webkit-perspective:1400px;perspective-origin:50% 0;-webkit-perspective-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;z-index:5;pointer-events:none}
+.turnwrap .day-card{position:absolute;left:0;top:0;margin:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;backface-visibility:visible;-webkit-backface-visibility:visible;will-change:transform,opacity;animation:cardTurn .62s cubic-bezier(.55,.06,.68,.19) forwards}
 .turnwrap .day-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(42,24,16,.02),rgba(42,24,16,.34));animation:cardVeil .62s cubic-bezier(.55,.06,.68,.19) forwards}
 @keyframes cardTurn{0%{transform:rotateX(0deg)}35%{transform:rotateX(-32deg)}100%{transform:rotateX(-94deg);box-shadow:0 30px 44px -22px rgba(42,24,16,.5)}}
 @keyframes cardVeil{0%{opacity:0}45%{opacity:.5}100%{opacity:.85}}
 @keyframes cardSettle{0%{transform:rotateX(2.4deg)}70%{transform:rotateX(-.7deg)}100%{transform:rotateX(0deg)}}
 .day-card.settle{animation:cardSettle .46s cubic-bezier(.34,1.3,.64,1) .22s both}
-@media (prefers-reduced-motion:reduce){.turnwrap .day-card,.turnwrap .day-card::after,.day-card.settle{animation-duration:.01s!important;animation-delay:0s!important}}
+@keyframes cardTurnSoft{0%{opacity:1;transform:translateY(0) rotateX(0deg)}100%{opacity:.3;transform:translateY(-16px) rotateX(-15deg)}}
+@keyframes cardVeilSoft{0%{opacity:0}100%{opacity:.6}}
+@keyframes cardSettleSoft{0%{opacity:.55;transform:translateY(8px) scale(.994)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+.turnwrap .day-card{animation-name:cardTurnSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important;animation-delay:0s!important}
+.turnwrap .day-card::after{animation-name:cardVeilSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important;animation-delay:0s!important}
+.day-card.settle{animation-name:cardSettleSoft;animation-duration:.26s!important;animation-timing-function:ease-out!important;animation-delay:.04s!important}
+}
 .day-media{background:var(--cool-soft);display:flex;align-items:center;justify-content:center;padding:var(--s7)}
 .day-media img{width:100%;aspect-ratio:4/5;object-fit:contain;max-height:520px;border-radius:var(--r-md);box-shadow:0 18px 32px rgba(42,24,16,.16)}
 .day-media img.cut{border-radius:0;box-shadow:none;max-width:420px;filter:drop-shadow(0 20px 26px rgba(42,24,16,.2))}
@@ -428,7 +435,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script>
+<script src="assets-1.js?v=3"></script><script src="assets-2.js?v=3"></script><script src="assets-3.js?v=3"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
@@ -465,7 +472,10 @@ function flipTo(i){
   ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   ghost.style.width=r.width+'px'; ghost.style.height=r.height+'px';
   tw.appendChild(ghost); wrap.appendChild(tw);
-  ghost.addEventListener('animationend',e=>{ if(e.animationName==='cardTurn') tw.remove(); });
+  let gone=false; const dropTw=()=>{ if(gone)return; gone=true; if(tw.parentNode) tw.remove(); };
+  ghost.addEventListener('animationend',e=>{ if(e.animationName==='cardTurn'||e.animationName==='cardTurnSoft') dropTw(); });
+  ghost.addEventListener('animationcancel',dropTw);
+  setTimeout(dropTw,900);
   active=i; renderChips(); renderDay();
   card.classList.remove('settle'); void card.offsetWidth; card.classList.add('settle');
 }
