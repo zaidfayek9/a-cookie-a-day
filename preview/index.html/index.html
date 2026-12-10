@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview — Day picker as a desk calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E3;--cream-2:#F4E6CD;--card:#FFFCF5;
+  --choc:#2A1810;--choc-2:#54392A;
+  --mustard:#E8AE4D;--orange:#C9762A;
+  --paper:#FFFCF5;--board:#EFE0C4;--board-2:#E3D0AC;
+  --ease:cubic-bezier(.22,.72,.24,1);
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--cream);color:var(--choc);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+</style>
+</head>
+<body>
+<style>
+.bar{background:var(--choc);color:var(--cream);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;min-height:44px;padding-top:8px;padding-bottom:8px}
+.bar a{color:var(--cream);text-underline-offset:3px}
+.bar b{color:var(--mustard)}
+.head{padding:40px 0 8px}
+.head h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.03em;max-width:20ch}
+.head p{margin-top:14px;max-width:56ch;color:var(--choc-2);font-size:15px}
+.sec{padding:44px 0 8px}
+.lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:22px}
+.lab b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.lab span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--choc-2)}
+.stage{display:flex;justify-content:center}
+</style>
+<style>
+/* ---------- desk calendar object ---------- */
+.cal{width:100%;max-width:560px;perspective:1500px;perspective-origin:50% 0}
+.rings{display:flex;justify-content:center;gap:13px;height:30px;margin-bottom:-15px;position:relative;z-index:5}
+.ring{width:10px;height:30px;border-radius:50%/42%;border:2.5px solid #C3AF92;
+  background:linear-gradient(180deg,#FFFDF8 0%,#F0E4CE 55%,#D9C6A6 100%);
+  box-shadow:inset 0 -2px 2px rgba(42,24,16,.20),0 1px 1px rgba(42,24,16,.12)}
+.board{position:relative;background:linear-gradient(180deg,var(--board) 0%,var(--board-2) 100%);
+  border-radius:14px 14px 8px 8px;padding:26px 14px 14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 0 #D8C4A0,0 22px 40px -18px rgba(42,24,16,.38)}
+.board::after{content:"";position:absolute;left:14px;right:14px;top:8px;height:1px;background:rgba(42,24,16,.10)}
+.stand{height:0}
+.stand::after{content:"";display:block;height:13px;margin:0 26px;background:linear-gradient(180deg,#E0CEAB,#CDB893);
+  border-radius:0 0 10px 10px;box-shadow:0 16px 22px -12px rgba(42,24,16,.45)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:54px;padding:6px 2px;background:#FFFDF8;border:1px solid rgba(42,24,16,.28);border-radius:7px;
+  cursor:pointer;font-family:var(--sans);color:var(--choc-2);
+  transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.day .dw{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.day .dd{width:5px;height:5px;border-radius:50%;background:rgba(42,24,16,.22)}
+.day[aria-pressed="true"]{background:var(--choc);color:var(--cream);border-color:var(--choc)}
+.day[aria-pressed="true"] .dd{background:var(--mustard)}
+.day:focus-visible{outline:2px solid var(--choc);outline-offset:3px}
+@media(hover:hover){.day:hover{border-color:rgba(42,24,16,.55);transform:translateY(-1px)}}
+</style>
+<style>
+/* ---------- the page that flips ---------- */
+.flip{position:relative;transform-style:preserve-3d}
+.leaf{position:absolute;inset:0;background:var(--paper);border-radius:6px 6px 10px 10px;overflow:hidden;
+  transform-origin:50% 0;backface-visibility:hidden;
+  box-shadow:0 1px 0 rgba(42,24,16,.10),0 14px 22px -12px rgba(42,24,16,.42);
+  display:grid;grid-template-rows:auto 1fr}
+.leaf:not(.on){visibility:hidden}
+.leaf.on{visibility:visible}
+.leaf::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;
+  background:linear-gradient(180deg,rgba(42,24,16,.10),transparent);pointer-events:none;z-index:2}
+.lphoto{position:relative;background:var(--cream-2);overflow:hidden}
+.lphoto img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.lbody{padding:18px 16px 20px;display:flex;flex-direction:column;gap:6px}
+.lbody .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:8px}
+.lbody h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4.6vw,32px);line-height:1.06;letter-spacing:-.025em}
+.lbody p{font-size:14px;color:var(--choc-2);max-width:34ch}
+.lnote{margin-top:8px;font-size:11px;letter-spacing:.04em;color:rgba(84,57,42,.75)}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,16,.02),rgba(42,24,16,.30));opacity:0;pointer-events:none;z-index:3}
+</style>
+<style>
+/* ---------- A: page flip ---------- */
+@keyframes leafOut{
+  0%{transform:rotateX(0deg) translateZ(0);box-shadow:0 1px 0 rgba(42,24,16,.10),0 14px 22px -12px rgba(42,24,16,.42)}
+  35%{transform:rotateX(-34deg) translateZ(6px)}
+  100%{transform:rotateX(-96deg) translateZ(0);box-shadow:0 26px 34px -18px rgba(42,24,16,.55)}
+}
+@keyframes veilIn{0%{opacity:0}45%{opacity:.55}100%{opacity:.9}}
+@keyframes leafSettle{
+  0%{transform:rotateX(2deg);opacity:1}
+  70%{transform:rotateX(-1.6deg);opacity:1}
+  100%{transform:rotateX(0deg);opacity:1}
+}
+.leaf.out{z-index:4;animation:leafOut .62s cubic-bezier(.55,.06,.68,.19) forwards}
+.leaf.out .veil{animation:veilIn .62s cubic-bezier(.55,.06,.68,.19) forwards}
+.leaf.in{z-index:3;animation:leafSettle .46s cubic-bezier(.34,1.36,.64,1) .26s both}
+.leaf.rest{z-index:2}
+/* ---------- B: stamp ---------- */
+.mark{position:absolute;right:12px;top:12px;z-index:4;width:74px;height:74px;color:var(--orange);
+  opacity:0;transform:rotate(-13deg) scale(1.5);pointer-events:none}
+.mark svg{display:block;width:100%;height:100%}
+.mark circle{fill:none;stroke:currentColor;stroke-width:3;opacity:.35}
+.mark path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:26;stroke-dashoffset:26}
+.leaf.stamped .mark{animation:press .34s cubic-bezier(.34,1.5,.64,1) forwards}
+.leaf.stamped .mark path{animation:draw .30s ease-out .10s forwards}
+.leaf.stamped .mark circle{animation:ring .34s ease-out forwards}
+@keyframes press{0%{opacity:0;transform:rotate(-13deg) scale(1.5)}60%{opacity:1;transform:rotate(-13deg) scale(.94)}100%{opacity:1;transform:rotate(-13deg) scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{0%{opacity:.5;transform:scale(.6)}100%{opacity:.35;transform:scale(1)}}
+.day .tick{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--orange);opacity:0;transform:scale(1.6) rotate(-8deg)}
+.day .tick svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:16;stroke-dashoffset:16}
+.day.stamped{background:rgba(232,174,77,.18);border-color:rgba(201,118,42,.45)}
+.day.stamped[aria-pressed="true"]{background:var(--choc)}
+.day.stamped .tick{animation:press .3s cubic-bezier(.34,1.5,.64,1) forwards}
+.day.stamped .tick svg{animation:draw .26s ease-out .08s forwards}
+.done{display:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--orange);line-height:1}
+.day.stamped .done{display:block}
+.day.stamped[aria-pressed="true"] .done{color:var(--mustard)}
+.donetag{display:none;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--orange);border:1px solid rgba(201,118,42,.5);border-radius:999px;padding:2px 8px}
+.leaf.stamped .donetag{display:inline-block}
+@media (prefers-reduced-motion:reduce){
+  .leaf.out,.leaf.in,.leaf.out .veil,.mark,.mark path,.mark circle,.day .tick,.day .tick svg{animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+<style>
+/* ---------- layout ---------- */
+@media(min-width:600px){
+  .strip{gap:8px}
+  .day{min-height:60px;border-radius:8px}
+  .day .dw{font-size:11px}
+  .lbody{padding:22px 20px 24px}
+}
+@media(min-width:720px){
+  .cal{max-width:620px}
+  .leaf{grid-template-columns:46% 1fr;grid-template-rows:1fr}
+  .lphoto img{aspect-ratio:auto;height:100%;min-height:280px}
+  .lbody{justify-content:center;padding:26px 24px}
+}
+.foot{padding:48px 0 64px;color:var(--choc-2);font-size:13px;border-top:1px solid rgba(42,24,16,.15);margin-top:56px}
+.foot a{color:var(--choc)}
+.hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(84,57,42,.7);margin-bottom:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span><b>Preview</b> — nothing here is live</span><a href="https://zaidfayek9.github.io/a-cookie-a-day/">Live page &rarr;</a></div></div>
+<header class="head"><div class="wrap">
+  <h1>The day picker, as a desk calendar.</h1>
+  <p>Same seven treats, same cream paper and serif. Two ways to make picking a day feel like the little flip calendar on the counter: <b>A</b> turns the page, <b>B</b> stamps the day off. Tap a day in either one.</p>
+</div></header>
+<section class="sec" id="a"><div class="wrap">
+  <div class="lab"><b>A</b><span>Page flip</span></div>
+  <p class="hint">Tap a day — the old page falls, the new one settles</p>
+  <div class="stage"><div class="cal" data-cal="a">
+    <div class="rings"></div>
+    <div class="board"><div class="strip" role="group" aria-label="Pick a day"></div><div class="flip"></div></div>
+    <div class="stand"></div>
+  </div></div>
+</div></section>
+<section class="sec" id="b"><div class="wrap">
+  <div class="lab"><b>B</b><span>Stamp the day off</span></div>
+  <p class="hint">Tap a day — it gets marked done</p>
+  <div class="stage"><div class="cal" data-cal="b">
+    <div class="rings"></div>
+    <div class="board"><div class="strip" role="group" aria-label="Pick a day"></div><div class="flip"></div></div>
+    <div class="stand"></div>
+  </div></div>
+</div></section>
+<div class="foot"><div class="wrap">Preview only. The live page at <a href="https://zaidfayek9.github.io/a-cookie-a-day/">zaidfayek9.github.io/a-cookie-a-day</a> is unchanged. Products come from the shop's public listing; no prices, hours or reviews.</div></div>
+<style>
+.leaf{inset:auto;top:0;left:0;right:0}
+.leaf.out{visibility:visible!important}
+[data-cal="b"] .leaf{opacity:0;transition:opacity .2s var(--ease)}
+[data-cal="b"] .leaf.on{opacity:1}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<script src="/a-cookie-a-day/assets-1.js"></script><script src="/a-cookie-a-day/assets-2.js"></script><script src="/a-cookie-a-day/assets-3.js"></script>
+<script>
+const DAYS=[
+ {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
+ {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
+ {d:"Wed",full:"Wednesday",treat:"Cranberry scones",line:"White chocolate and dried cranberry.",img:"p-scones.jpg"},
+ {d:"Thu",full:"Thursday",treat:"Cream cheese bar",line:"Pumpkin spice, cream cheese frosting.",img:"p-bar.jpg"},
+ {d:"Fri",full:"Friday",treat:"Decorated cookies",line:"Cut by hand, iced for the season.",img:"occ-cookies.png"},
+ {d:"Sat",full:"Saturday",treat:"Coconut macaroons",line:"Golden, with dark chocolate drizzle.",img:"p-macaroons.jpg"},
+ {d:"Sun",full:"Sunday",treat:"Seasonal sweets",line:"What is in season, in the case.",img:"x-1.jpg"}
+];
+const TODAY=(new Date().getDay()+6)%7;
+const TICK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6 6.4 12 13 4.2"/></svg>';
+function leafHTML(d,i){return '<article class="leaf" data-i="'+i+'">'
+ +'<div class="lphoto"><img data-asset="'+d.img+'" alt="'+d.treat+'"></div>'
+ +'<div class="lbody"><span class="eyebrow">'+d.full+'<span class="donetag">Marked</span></span>'
+ +'<h3>'+d.treat+'</h3><p>'+d.line+'</p>'
+ +'<span class="lnote">Demo preview — picks show the treat, not today\u2019s stock.</span></div>'
+ +'<span class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M11 21.5 17.5 28 29 12"/></svg></span>'
+ +'<span class="veil"></span></article>';}
+</script>
+<script>
+function build(root,variant){
+  const strip=root.querySelector('.strip'),flip=root.querySelector('.flip'),rings=root.querySelector('.rings');
+  rings.innerHTML=Array.from({length:9},function(){return '<span class="ring"></span>';}).join('');
+  strip.innerHTML=DAYS.map(function(d,i){
+    return '<button type="button" class="day" data-i="'+i+'" aria-pressed="false" aria-label="'+d.full+'">'
+      +'<span class="dw">'+d.d+'</span><span class="dd"></span><span class="done">Done</span>'
+      +'<span class="tick">'+TICK+'</span></button>';
+  }).join('');
+  const mNow=new Date();
+  strip.insertAdjacentHTML('beforebegin','<div class="month"><span>'+mNow.toLocaleString('en-US',{month:'long'})+' '+mNow.getFullYear()+'</span><span class="mk">One treat a day</span></div>');
+  flip.innerHTML=DAYS.map(leafHTML).join('');
+  const leaves=[].slice.call(flip.querySelectorAll('.leaf'));
+  const btns=[].slice.call(strip.querySelectorAll('.day'));
+  let active=-1, stamped={};
+  function size(){
+    if(active<0) return;
+    flip.style.height=leaves[active].offsetHeight+'px';
+  }
+  function paint(){
+    btns.forEach(function(b,i){
+      b.setAttribute('aria-pressed',i===active?'true':'false');
+      b.classList.toggle('stamped',!!stamped[i]);
+    });
+    leaves.forEach(function(l,i){
+      l.classList.toggle('on',i===active);
+      if(variant==='b') l.classList.toggle('stamped',!!stamped[active]);
+    });
+  }
+  function pick(i,animate){
+    if(i===active) return;
+    const prev=leaves[active];
+    active=i;
+    const next=leaves[i];
+    if(variant==='a'&&animate&&prev){
+      const wrap=document.createElement('div'); wrap.className='outwrap';
+      wrap.style.top=flip.offsetTop+'px';
+      flip.parentNode.appendChild(wrap);
+      prev.style.height=prev.offsetHeight+'px';
+      wrap.appendChild(prev);
+      prev.classList.remove('on'); prev.classList.add('out');
+      prev.addEventListener('animationend',function h(e){
+        if(e.animationName!=='leafOut') return;
+        prev.removeEventListener('animationend',h); wrap.remove();
+      });
+      next.classList.add('in');
+      setTimeout(function(){next.classList.remove('in');},820);
+    }
+    if(variant==='b'){
+      stamped[i]=true;
+      next.classList.remove('stamped'); void next.offsetWidth;
+    }
+    paint();
+    if(variant==='b'){
+      const m=next.querySelector('.mark'); m.style.animation='none'; void m.offsetWidth; m.style.animation='';
+    }
+    size();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.i,true);});});
+  window.addEventListener('resize',size);
+  window.addEventListener('load',size);
+  pick(TODAY,false);
+  return {size:size};
+}
+document.querySelectorAll('[data-cal]').forEach(function(root){
+  build(root,root.getAttribute('data-cal'));
+  root.querySelectorAll('[data-asset]').forEach(function(el){
+    const k=el.getAttribute('data-asset'); if(window.ASSETS&&window.ASSETS[k]) el.src=window.ASSETS[k];
+  });
+});
+</script>
+</body></html>
+<style>
+.flip{transition:height .26s var(--ease)}
+.lphoto{padding:10px;background:linear-gradient(180deg,#F8ECD8,#EEDDBF);display:flex;align-items:center;justify-content:center;min-height:0}
+.lphoto img{width:100%;height:100%;object-fit:contain;aspect-ratio:4/3;border-radius:2px;
+  box-shadow:0 10px 18px -10px rgba(42,24,16,.5),0 1px 0 rgba(255,255,255,.6)}
+@media(min-width:720px){.lphoto img{aspect-ratio:auto;min-height:0;height:100%}.lphoto{padding:14px}}
+</style>
+<style>
+.month{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 10px;
+  font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--choc-2)}
+.month .mk{font-weight:600;letter-spacing:.12em;color:rgba(84,57,42,.55);font-size:10px}
+.lphoto img{border:5px solid #fff;background:#fff}
+@media(min-width:720px){.lphoto img{border-width:7px}}
+.ring{width:11px;border-width:3px}
+</style>
+<style>
+.flip{perspective:1200px;perspective-origin:50% 0}
+.outwrap{position:absolute;left:14px;right:14px;perspective:900px;perspective-origin:50% 0;z-index:6;pointer-events:none}
+</style>
