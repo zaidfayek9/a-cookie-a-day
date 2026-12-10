@@ -305,6 +305,27 @@ section{position:relative}
   html{scroll-behavior:auto}
   .btn{transition:none}
 }
+
+/* v15 new year: three states */
+.ny-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s5);box-shadow:var(--sh-2)}
+.ny-stage{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ny-stage:focus-visible{outline:2px solid var(--choc);outline-offset:6px;border-radius:var(--r-lg)}
+.ny-media{display:block;border-radius:var(--r-lg);overflow:hidden;background:var(--cool-soft)}
+.ny-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+.ny-title{display:block;margin-top:var(--s4);font-family:Fraunces,serif;font-weight:600;font-size:clamp(24px,3vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--choc)}
+.ny-hint{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s3);font-size:var(--fs-12);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--choc-2);opacity:.7}
+.ny-chev{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .3s ease}
+.ny-card.open .ny-chev{transform:rotate(225deg) translateY(-1px)}
+.ny-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+.ny-more-in{overflow:hidden;min-height:0}
+.ny-card.open .ny-more{grid-template-rows:1fr}
+.ny-btn{display:inline-flex;margin-top:var(--s5);opacity:0;transition:opacity .3s ease .06s}
+.ny-card.open .ny-btn{opacity:1}
+.ny-facts-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+.ny-facts-in{overflow:hidden;min-height:0}
+.ny-card.facts .ny-facts-wrap{grid-template-rows:1fr}
+.ny-line{color:var(--choc-2);font-size:var(--fs-16);line-height:1.6;max-width:460px;margin:0 0 var(--s4)}
+@media (min-width:601px){.ny-card{padding:var(--s7)}.ny-title{margin-top:var(--s5)}}
 </style>
 </head>
 <body>
@@ -415,16 +436,25 @@ section{position:relative}
 
 <section class="ny" id="newyear">
   <div class="wrap">
-    <div class="ny-card">
-      <div class="ny-copy">
-        <span class="eyebrow">New Year</span>
-        <h2>A New Year table, in the colours of your evening.</h2>
-        <p>A seasonal idea for New Year: a cookie plate, or a small dessert table for the night. One call, and the shop tells you what is possible.</p>
-        <div class="ny-facts"><span>New Year's Eve</span><span>Cookie plates</span><span>Dessert tables</span></div>
-        <a class="btn primary" href="tel:+14806284641">Ask about New Year</a>
-        <p class="ny-note">Demo idea only. Availability and lead time come from the shop, and are not shown here.</p>
+    <div class="ny-card" id="ny-card">
+      <button class="ny-stage" id="ny-stage" type="button" aria-expanded="false" aria-controls="ny-more">
+        <span class="ny-media"><img data-asset="p-macaroons.jpg" alt="Coconut macaroons from the case"></span>
+        <span class="ny-title">A New Year table, in the colours of your evening.</span>
+        <span class="ny-hint">Tap <span class="ny-chev" aria-hidden="true"></span></span>
+      </button>
+      <div class="ny-more" id="ny-more">
+        <div class="ny-more-in">
+          <button class="btn primary ny-btn" id="ny-btn" type="button" aria-expanded="false" aria-controls="ny-facts">See New Year decor</button>
+          <div class="ny-facts-wrap" id="ny-facts">
+            <div class="ny-facts-in">
+              <div class="ny-facts"><span>New Year's Eve</span><span>Cookie plates</span><span>Dessert tables</span></div>
+              <p class="ny-line">A cookie plate, or a small dessert table for the night. One call, and the shop tells you what is possible.</p>
+              <a class="btn primary" href="tel:+14806284641">Ask about New Year</a>
+              <p class="ny-note">Demo idea only. Availability and lead time come from the shop, and are not shown here.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ny-media"><img data-asset="p-macaroons.jpg" alt="Coconut macaroons from the case"></div>
     </div>
   </div>
 </section>
@@ -460,7 +490,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=14"></script><script src="assets-2.js?v=14"></script><script src="assets-3.js?v=14"></script><script>
+<script src="assets-1.js?v=15"></script><script src="assets-2.js?v=15"></script><script src="assets-3.js?v=15"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
@@ -510,6 +540,19 @@ const nextDay=()=>flipTo((active+1)%DAYS.length);
 card.addEventListener('click',nextDay);
 card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); nextDay(); } });
 renderDay();
+
+const nyCard=document.getElementById('ny-card'),nyStage=document.getElementById('ny-stage'),nyBtn=document.getElementById('ny-btn');
+if(nyStage){
+  nyStage.addEventListener('click',()=>{
+    const on=nyCard.classList.toggle('open');
+    nyStage.setAttribute('aria-expanded',on?'true':'false');
+    if(!on){nyCard.classList.remove('facts');nyBtn.setAttribute('aria-expanded','false');}
+  });
+  nyBtn.addEventListener('click',()=>{
+    const on=nyCard.classList.toggle('facts');
+    nyBtn.setAttribute('aria-expanded',on?'true':'false');
+  });
+}
 </script>
 <script>
 document.querySelectorAll("[data-asset]").forEach(function(el){var k=el.getAttribute("data-asset");var u=window.ASSETS&&window.ASSETS[k];if(u)el.src=u;});
