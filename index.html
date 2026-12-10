@@ -131,17 +131,17 @@ section{position:relative}
 .cal-day{font-family:Fraunces,serif;font-weight:600;font-size:clamp(27px,3vw,44px);line-height:1;letter-spacing:-.025em;color:var(--choc)}
 .cal-tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--choc-2);opacity:.72;white-space:nowrap}
 .day .wrap{position:relative;overflow-x:clip;overflow-y:visible}
-.turnwrap{position:absolute;left:0;right:0;z-index:5;pointer-events:none;overflow:hidden;border-radius:var(--r-xl);animation:twDepth .62s cubic-bezier(.5,.04,.3,1) forwards;perspective:1400px;-webkit-perspective:1400px;perspective-origin:50% 0;-webkit-perspective-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.sheet{position:absolute;inset:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform,opacity;animation:sheetTurn .62s cubic-bezier(.5,.04,.3,1) forwards}
+.turnwrap{position:absolute;left:0;right:0;z-index:5;pointer-events:none;animation:twDepth .62s cubic-bezier(.5,.04,.3,1) forwards;perspective:1400px;-webkit-perspective:1400px;perspective-origin:50% 0;-webkit-perspective-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.sheet{position:absolute;inset:0;transform-origin:50% 0;-webkit-transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;animation:sheetTurn .62s cubic-bezier(.5,.04,.3,1) forwards}
 .sheet .front{position:absolute;left:0;top:0;margin:0;transform-origin:50% 100%;-webkit-transform-origin:50% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:sheetCurl .62s cubic-bezier(.5,.04,.3,1) forwards}
 .sheet .front::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(42,24,16,.10),rgba(42,24,16,.42));animation:sheetShade .62s cubic-bezier(.5,.04,.3,1) forwards}
-.sheet-back{position:absolute;inset:0;border-radius:var(--r-xl);background:linear-gradient(180deg,#F8F0E1,#EDDFC9 70%,#E4D3B8);box-shadow:inset 0 0 0 1px rgba(42,24,16,.10),inset 0 1px 0 rgba(255,255,255,.7);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(180deg);opacity:0;animation:sheetBack .62s cubic-bezier(.5,.04,.3,1) forwards}
-@keyframes sheetBack{0%{opacity:0}48%{opacity:0}53%{opacity:1}100%{opacity:1}}
-.sheet-back::after{content:"";position:absolute;inset:18px 22px auto;height:1px;background:rgba(42,24,16,.10)}
+.sheet-back{position:absolute;inset:0;border-radius:var(--r-xl);background:linear-gradient(180deg,#DCC7A3 0%,#CFB48B 32%,#C4A77D 76%,#B99A6C 100%);box-shadow:inset 0 0 0 1px rgba(42,24,16,.16),inset 0 36px 44px -16px rgba(42,24,16,.60),inset 0 -12px 16px -8px rgba(42,24,16,.30);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(180deg);opacity:0;animation:sheetBack .62s cubic-bezier(.5,.04,.3,1) forwards}
+@keyframes sheetBack{0%{opacity:0}46%{opacity:0}52%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.sheet-back::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(102deg,rgba(255,255,255,.16),rgba(255,255,255,0) 46%,rgba(42,24,16,.06))}
 .cast{position:absolute;inset:auto 0 0 0;height:46%;border-radius:0 0 var(--r-xl) var(--r-xl);pointer-events:none;z-index:4;background:linear-gradient(0deg,rgba(42,24,16,.26),rgba(42,24,16,0) 70%);opacity:0;animation:castSweep .62s cubic-bezier(.5,.04,.3,1) forwards}
-@keyframes twDepth{0%{perspective:1400px}46%{perspective:4000px}100%{perspective:4000px}}
-@keyframes sheetTurn{0%{transform:scale(.96) rotateX(0deg);opacity:1}12%{transform:scale(.90) rotateX(17deg)}46%{transform:scale(.85) rotateX(82deg)}58%{transform:scale(.86) rotateX(112deg);opacity:1}74%{transform:scale(.94) rotateX(146deg);opacity:.55}100%{transform:scale(1) rotateX(176deg);opacity:0}}
-@keyframes sheetCurl{0%{transform:rotateX(0deg);opacity:1}14%{transform:rotateX(-9deg);opacity:1}45%{transform:rotateX(-15deg);opacity:1}50%{transform:rotateX(-14deg);opacity:0}100%{transform:rotateX(-10deg);opacity:0}}
+@keyframes twDepth{0%{perspective:2100px}40%{perspective:4400px}100%{perspective:4400px}}
+@keyframes sheetTurn{0%{transform:rotateX(0deg)}12%{transform:rotateX(22deg)}46%{transform:rotateX(86deg)}58%{transform:rotateX(114deg)}88%{transform:rotateX(172deg)}100%{transform:rotateX(180deg)}}
+@keyframes sheetCurl{0%{transform:rotateX(0deg);opacity:1}14%{transform:rotateX(-9deg);opacity:1}44%{transform:rotateX(-15deg);opacity:1}50%{transform:rotateX(-14deg);opacity:0}100%{transform:rotateX(-8deg);opacity:0}}
 @keyframes sheetShade{0%{opacity:0}45%{opacity:.55}80%{opacity:.7}100%{opacity:.75}}
 @keyframes castSweep{0%{opacity:0}40%{opacity:.4}70%{opacity:.2}100%{opacity:0}}
 @keyframes cardSettle{0%{transform:rotateX(2.4deg)}70%{transform:rotateX(-.7deg)}100%{transform:rotateX(0deg)}}
@@ -150,10 +150,10 @@ section{position:relative}
 @keyframes sheetCurlSoft{0%{opacity:0}100%{opacity:.6}}
 @keyframes cardSettleSoft{0%{opacity:.55;transform:translateY(8px) scale(.994)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){
-.sheet{animation-name:sheetTurnSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important}
-.sheet .front::after{animation-name:sheetCurlSoft;animation-duration:.2s!important;animation-timing-function:ease-out!important}
-.cast{display:none}
-.day-card.settle{animation-name:cardSettleSoft;animation-duration:.26s!important;animation-timing-function:ease-out!important;animation-delay:.04s!important}
+.sheet{animation-duration:.34s!important}
+.sheet .front::after{animation-duration:.34s!important}
+.cast{animation-duration:.34s!important}
+.day-card.settle{animation-duration:.22s!important;animation-delay:.2s!important}
 }
 .day-media{background:var(--cool-soft);display:flex;align-items:center;justify-content:center;padding:var(--s7)}
 .day-media img{width:100%;aspect-ratio:4/5;object-fit:contain;max-height:520px;border-radius:var(--r-md);box-shadow:0 18px 32px rgba(42,24,16,.16)}
@@ -236,7 +236,7 @@ section{position:relative}
   .cookies{width:min(62vw,420px);margin-top:-2%}
   .day-card{grid-template-columns:1fr;min-height:520px}
   .turnwrap{perspective:1100px;-webkit-perspective:1100px}
-  @keyframes twDepth{0%{perspective:1100px}46%{perspective:3400px}100%{perspective:3400px}}
+  @keyframes twDepth{0%{perspective:1700px}40%{perspective:4200px}100%{perspective:4200px}}
   .cal-top{gap:26px;padding:9px 0 0}
   .cal-top span{width:8px;height:8px}
   .cal-head{padding:10px var(--s4) 9px}
@@ -451,7 +451,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=10"></script><script src="assets-2.js?v=10"></script><script src="assets-3.js?v=10"></script><script>
+<script src="assets-1.js?v=11"></script><script src="assets-2.js?v=11"></script><script src="assets-3.js?v=11"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
