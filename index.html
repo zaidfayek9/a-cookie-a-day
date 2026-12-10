@@ -310,9 +310,10 @@ section{position:relative}
 .ny-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s5);box-shadow:var(--sh-2)}
 .ny-stage{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ny-stage:focus-visible{outline:2px solid var(--choc);outline-offset:6px;border-radius:var(--r-lg)}
-.ny-media{display:block;border-radius:var(--r-lg);overflow:hidden;background:var(--cool-soft)}
+.ny-media{display:block;margin-top:var(--s4);border-radius:var(--r-lg);overflow:hidden;background:var(--cool-soft)}
 .ny-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
-.ny-title{display:block;margin-top:var(--s4);font-family:Fraunces,serif;font-weight:600;font-size:clamp(24px,3vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--choc)}
+.ny-eyebrow{display:block;margin-bottom:var(--s2)}
+.ny-title{display:block;margin-top:0;font-family:Fraunces,serif;font-weight:600;font-size:clamp(24px,3vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--choc)}
 .ny-hint{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s3);font-size:var(--fs-12);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--choc-2);opacity:.7}
 .ny-chev{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .3s ease}
 .ny-card.open .ny-chev{transform:rotate(225deg) translateY(-1px)}
@@ -438,8 +439,9 @@ section{position:relative}
   <div class="wrap">
     <div class="ny-card" id="ny-card">
       <button class="ny-stage" id="ny-stage" type="button" aria-expanded="false" aria-controls="ny-more">
-        <span class="ny-media"><img data-asset="p-macaroons.jpg" alt="Coconut macaroons from the case"></span>
+        <span class="eyebrow ny-eyebrow">New Year</span>
         <span class="ny-title">A New Year table, in the colours of your evening.</span>
+        <span class="ny-media"><img data-asset="p-macaroons.jpg" alt="Coconut macaroons from the case"></span>
         <span class="ny-hint">Tap <span class="ny-chev" aria-hidden="true"></span></span>
       </button>
       <div class="ny-more" id="ny-more">
@@ -490,7 +492,7 @@ section{position:relative}
     <div class="foot-links"><a href="#case">The case</a><a href="#day">Day by day</a><a href="#find">Find us</a></div>
   </div>
 </footer>
-<script src="assets-1.js?v=15"></script><script src="assets-2.js?v=15"></script><script src="assets-3.js?v=15"></script><script>
+<script src="assets-1.js?v=16"></script><script src="assets-2.js?v=16"></script><script src="assets-3.js?v=16"></script><script>
 const DAYS=[
  {d:"Mon",full:"Monday",treat:"Pecan brownies",line:"Pecan on top, fudgy in the middle.",img:"p-brownies.jpg"},
  {d:"Tue",full:"Tuesday",treat:"Macarons",line:"Crisp shells, soft middle.",img:"p-macaron.jpg"},
